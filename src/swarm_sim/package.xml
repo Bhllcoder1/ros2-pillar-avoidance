@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>swarm_sim</name>
+  <version>0.1.0</version>
+  <description>Mega swarm: robots weave through pillars</description>
+  <maintainer email="none@example.com">behlul</maintainer>
+  <license>MIT</license>
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>std_msgs</depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

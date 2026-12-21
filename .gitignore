@@ -1,0 +1,24 @@
+# ortam ve derleme ciktilari
+mamba/
+bin/
+build/
+install/
+log/
+logs/
+*.log
+__pycache__/
+# gecici goruntuler / eski denemeler
+cam*.png
+k5*.png
+kare*.png
+tema_[0-9].png
+tema_grid_kucuk.png
+gazebo_ekran*.png
+robot_gozu*.mp4
+demo*.sh
+rec_cam.py
+rec_run.sh
+capture*
+monitor.sh
+gz/*.new
+gz/*.yeni
