@@ -73,6 +73,8 @@ def main():
         if sent >= 1 and n.stat.get('durum') == 'vardi':
             done_n += 1
             if done_n > 15: break
+    if ff is None:
+        raise SystemExit('Kayit yapilamadi: 170 sn icinde /camera ve /scan alinamadi (Gazebo, kopru ve ROS_DOMAIN_ID degerini kontrol edin)')
     ff.stdin.close(); ff.wait()
     print('kare', frames, 'sure', round(time.time() - t0))
 
