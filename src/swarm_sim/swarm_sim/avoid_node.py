@@ -2,7 +2,9 @@
 import json
 import math
 import random
+import time
 import rclpy
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from sensor_msgs.msg import LaserScan
 from nav_msgs.msg import Odometry
@@ -16,6 +18,7 @@ BOUNDS = (-1.5, 26.0, -7.0, 7.0)   # xmin, xmax, ymin, ymax: bu alanin disina ci
 TIME_LIMIT = 150.0               # saniye: gorev suresi siniri
 MAX_STUCK = 9                    # bu kadar sikismadan sonra pes et
 MAX_PATH = 80.0                  # metre: toplam yol siniri
+SCAN_TIMEOUT = 2.0               # saniye: tarama bu kadar gelmezse dur
 
 
 class Avoid(Node):
@@ -44,6 +47,13 @@ class Avoid(Node):
         self.halt = None
         self.commit_dir, self.commit_until = 0, 0.0
         self.last_scan = None
+        self.scan_wall = None     # son taramanin gelis ani (duvar saati)
+        # STEADY_TIME: /clock dursa bile bekci calismaya devam eder
+        self.create_timer(0.2, self.watchdog, clock=Clock(clock_type=ClockType.STEADY_TIME))
+
+    def watchdog(self):
+        if self.scan_wall is not None and time.monotonic() - self.scan_wall > SCAN_TIMEOUT:
+            self.pub.publish(Twist())
 
     def now(self):
         return self.get_clock().now().nanoseconds / 1e9
@@ -72,6 +82,7 @@ class Avoid(Node):
 
     def on_scan(self, s):
         t = self.now()
+        self.scan_wall = time.monotonic()
         if self.goal is None:
             self.pub.publish(Twist()); return
         self.last_scan = s
