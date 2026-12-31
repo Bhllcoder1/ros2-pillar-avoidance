@@ -72,7 +72,7 @@ class Avoid(Node):
 
     def on_scan(self, s):
         t = self.now()
-        if self.goal is None:
+        if self.goal is None or t == 0.0:    # t == 0: /clock henuz gelmedi
             self.pub.publish(Twist()); return
         self.last_scan = s
         if self.t0 is None:

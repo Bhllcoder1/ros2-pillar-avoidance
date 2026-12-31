@@ -12,7 +12,7 @@ L=logs; mkdir -p $L
 read SX SY < gz/spawn.txt
 setsid nohup nice -n 10 taskset -c 0-3 gz sim -s -r --render-engine ogre gz/parkur_ogre1.sdf > $L/gz_server.log 2>&1 &
 sleep 8
-setsid nohup ros2 run ros_gz_bridge parameter_bridge /cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist /odom@nav_msgs/msg/Odometry[gz.msgs.Odometry /scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan /camera@sensor_msgs/msg/Image[gz.msgs.Image > $L/bridge.log 2>&1 &
-setsid nohup ros2 run swarm_sim avoid_node --ros-args -p start_x:=$SX -p start_y:=$SY > $L/avoid.log 2>&1 &
+setsid nohup ros2 run ros_gz_bridge parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock /cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist /odom@nav_msgs/msg/Odometry[gz.msgs.Odometry /scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan /camera@sensor_msgs/msg/Image[gz.msgs.Image > $L/bridge.log 2>&1 &
+setsid nohup ros2 run swarm_sim avoid_node --ros-args -p use_sim_time:=true -p start_x:=$SX -p start_y:=$SY > $L/avoid.log 2>&1 &
 setsid nohup ros2 run rqt_image_view rqt_image_view /camera > $L/rqt.log 2>&1 &
 [ -z "$NOGUI" ] && setsid nohup nice -n 10 taskset -c 0-3 gz sim -g --render-engine ogre > $L/gz_gui.log 2>&1 &
